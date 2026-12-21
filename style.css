@@ -294,9 +294,6 @@ textarea{resize:vertical;min-height:5rem}
 
 /* locked Next */
 .btn.primary[disabled]{background:rgba(255,255,255,.1);color:var(--dim);box-shadow:none;opacity:1;filter:none}
-.pos{max-width:50
-/* locked Next */
-.btn.primary[disabled]{background:rgba(255,255,255,.1);color:var(--dim);box-shadow:none;opacity:1;filter:none}
 .pos{max-width:50%}
 
 /* ================= card-page components ================= */
@@ -398,4 +395,41 @@ textarea{resize:vertical;min-height:5rem}
   .sheet{gap:8mm}
   .side{break-inside:avoid;border:1px solid #555!important}
   .side .stop{border:2px solid #111!important;border-left-width:8px!important}
+}
+
+/* ===== guided "try it" steps ===== */
+.stepcard{display:flex;gap:1rem;align-items:flex-start;background:var(--glass-2);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin:0 0 .9rem}
+.stepcard .sn{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--amber-2),var(--amber));color:var(--amber-ink);font-weight:700}
+.stepcard .sb{flex:1;min-width:0}
+.stepcard .sb>strong{display:block;color:var(--ivory);font-size:1.05rem}
+.stepcard .sb>p{margin:.1rem 0 .6rem}
+.stepcard.opt3{opacity:.95}
+.chips2{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.chip2{border:1px dashed var(--blue-line);background:var(--blue-tint);color:var(--blue-pale);border-radius:999px;padding:.3rem .9rem;font-weight:600;font-size:.85rem;cursor:pointer}
+.chip2:hover{background:rgba(91,118,255,.25)}
+.stepcard .rcs{margin:0}
+.plan{display:flex;gap:.9rem;align-items:flex-start;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:16px;padding:1rem 1.2rem;margin:0 0 .9rem;animation:pop .35s}
+.plan.low{--acc:#4FE0A8}.plan.med{--acc:#F3AB31}.plan.high{--acc:#FF8A80}
+.plan .pi{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
+.plan .lvbox{border-color:var(--acc);color:var(--acc);background:transparent}
+.plan p{margin:0;color:var(--ivory)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+
+/* ===== printable card, short and visual ===== */
+.side h3{display:flex;align-items:center;gap:.5rem}
+.side .q1{font-weight:700;font-size:1.05rem;color:var(--ivory);margin:.3rem 0 .6rem}
+.tile{display:flex;gap:.75rem;align-items:center;padding:.6rem .8rem;margin:0 0 .5rem;border-radius:12px;border-left:5px solid var(--tc);background:color-mix(in srgb,var(--tc) 12%,transparent)}
+.tile.g{--tc:#4FE0A8}.tile.a{--tc:#F3AB31}.tile.r{--tc:#FF8A80}
+.tile .ti{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 22%,transparent);color:var(--tc)}
+.tile b{display:block;color:var(--ivory);line-height:1.2}
+.tile span:not(.ti){color:var(--muted);font-size:.92rem;line-height:1.35}
+.side .stop{display:flex;gap:.6rem;align-items:flex-start;margin-top:.8rem}
+.side .stop .ic{flex:none;color:var(--amber-2);margin-top:.15rem}
+.rchips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .8rem}
+.rchips span{padding:.25rem .7rem;border-radius:999px;font-weight:600;font-size:.85rem;background:var(--blue-tint);border:1px solid var(--blue-line);color:var(--blue-pale)}
+.never{display:flex;gap:.4rem;align-items:center;margin:0;color:var(--amber-2);font-weight:600;font-size:.92rem}
+@media print{
+  #sCard .tile{border:1px solid #555!important;border-left:6px solid #111!important}
+  #sCard .rchips span{border:1px solid #555!important}
+  #sCard .ti{display:none}
 }

@@ -290,28 +290,51 @@
   <!-- 10 -->
   <section class="slide">
     <h2><span class="hb t-amber"><svg class="ic"><use href="#i-search"/></svg></span>8. Try it yourself</h2>
-    <p class="sub">Take one real task from your study or practice. Rate it and plan your check.</p>
-    <div class="callout task">
-      <span class="ci"><svg class="ic"><use href="#i-target"/></svg></span>
-      <div><strong>Your task</strong><p>Step 1: type your task. Step 2: tap the stakes card. Step 3: fill in the record below.</p></div>
+    <p class="sub">Practise on one task. It takes about a minute.</p>
+
+    <div class="stepcard">
+      <div class="sn">1</div>
+      <div class="sb">
+        <strong>Name a task</strong>
+        <p class="muted">Something you might ask an AI to do. Type it, or tap an example.</p>
+        <input id="f1" type="text" placeholder="For example: a summary of Unit 2" aria-label="Your task (no personal data)">
+        <div class="chips2" id="ex">
+          <button type="button" class="chip2">A poster caption</button>
+          <button type="button" class="chip2">A project summary</button>
+          <button type="button" class="chip2">A fee rule</button>
+        </div>
+      </div>
     </div>
-    <div class="fgrid">
-      <div><label for="f1">Task (no personal data)</label><input id="f1" type="text" placeholder="For example: a summary of Unit 2"></div>
+
+    <div class="stepcard">
+      <div class="sn">2</div>
+      <div class="sb">
+        <strong>How much does it matter if it is wrong?</strong>
+        <p class="muted">Tap one card.</p>
+        <div class="rcs" id="stakesCards">
+          <label class="rc"><input type="radio" name="stk" value="Low"><span class="ri t-green"><svg class="ic"><use href="#i-bolt"/></svg></span><span><strong>Low</strong><br><span class="muted">Small problem</span></span></label>
+          <label class="rc"><input type="radio" name="stk" value="Medium"><span class="ri t-amber"><svg class="ic"><use href="#i-book"/></svg></span><span><strong>Medium</strong><br><span class="muted">Marks or others rely</span></span></label>
+          <label class="rc"><input type="radio" name="stk" value="High"><span class="ri t-red"><svg class="ic"><use href="#i-expert"/></svg></span><span><strong>High</strong><br><span class="muted">Safety, money, legal</span></span></label>
+        </div>
+      </div>
     </div>
-    <span class="label">Stakes</span>
-    <div class="rcs" id="stakesCards">
-      <label class="rc"><input type="radio" name="stk" value="Low"><span class="ri t-green"><svg class="ic"><use href="#i-bolt"/></svg></span><span><strong>Low</strong><br><span class="muted">Small problem</span></span></label>
-      <label class="rc"><input type="radio" name="stk" value="Medium"><span class="ri t-amber"><svg class="ic"><use href="#i-book"/></svg></span><span><strong>Medium</strong><br><span class="muted">Marks or others rely</span></span></label>
-      <label class="rc"><input type="radio" name="stk" value="High"><span class="ri t-red"><svg class="ic"><use href="#i-expert"/></svg></span><span><strong>High</strong><br><span class="muted">Safety, money, legal</span></span></label>
+
+    <div id="planBox" class="plan" style="display:none" role="status" aria-live="polite">
+      <span class="pi"><svg class="ic"><use id="planUse" href="#i-bolt"/></svg></span>
+      <div><span class="lvbox" id="planLv"></span><p id="planTxt"></p></div>
     </div>
-    <div class="alert" id="alertHigh" role="status" aria-live="polite"><p><strong>Stop.</strong> High stakes. Ask a qualified or authorised person. Do not act on the AI answer alone.</p></div>
-    <div id="planBox" class="card" style="display:none"><span class="lvbox" id="planLv"></span><p id="planTxt" style="margin:0"></p></div>
-    <div class="fgrid">
-      <div><label for="r1">Claim</label><input id="r1" type="text"></div>
-      <div><label for="r3">Source</label><input id="r3" type="text"></div>
-      <div><label for="r4">Comparison</label><input id="r4" type="text"></div>
-      <div><label for="r5">Correction</label><input id="r5" type="text"></div>
-      <div><label for="r6">Final decision</label><textarea id="r6" rows="2"></textarea></div>
+    <div class="alert" id="alertHigh" role="status" aria-live="polite"><p><strong>Stop.</strong> Ask a qualified or authorised person. Do not act on the AI answer alone.</p></div>
+
+    <div class="stepcard opt3">
+      <div class="sn">3</div>
+      <div class="sb">
+        <strong>Write it down <span class="muted">(optional)</span></strong>
+        <div class="fgrid">
+          <div><label for="r1">Claim</label><input id="r1" type="text" placeholder="What did the AI say?"></div>
+          <div><label for="r3">Source</label><input id="r3" type="text" placeholder="Where did you check it?"></div>
+          <div><label for="r6">Final decision</label><input id="r6" type="text" placeholder="What will you do now?"></div>
+        </div>
+      </div>
     </div>
     <p class="muted">Your notes stay on this page. They are not saved or sent anywhere.</p>
   </section>
@@ -319,32 +342,28 @@
   <!-- 11 -->
   <section class="slide" id="sCard" data-last="1">
     <h2><span class="hb t-blue"><svg class="ic"><use href="#i-print"/></svg></span>9. Your card</h2>
-    <p class="sub noprint">Print it and pin it above your workstation. Use landscape A4.</p>
+    <p class="sub noprint">Print it. Pin it above your desk. Use landscape A4.</p>
     <div class="sheet">
       <div class="side">
-        <h3>SIDE 1 · STAKES</h3>
-        <p style="font-weight:700;margin:0 0 .5rem">What happens if this is wrong?</p>
-        <ul>
-          <li><b class="g">Low</b>Small. Easy to fix. You decide.</li>
-          <li><b class="a">Medium</b>Marks or others rely on it. Check a named source.</li>
-          <li><b class="r">High</b>Safety, health, money, legal or others' records. A qualified person decides.</li>
-        </ul>
-        <p class="muted" style="margin:0 0 .6rem">Not sure? Rate one step higher.</p>
-        <div class="stop"><p><strong>STOP and ask</strong> a qualified or authorised person if the stakes are high, you cannot check the claim, or sources disagree.</p></div>
+        <h3><svg class="ic"><use href="#i-target"/></svg> SIDE 1 · STAKES</h3>
+        <p class="q1">What if it is wrong?</p>
+        <div class="tile g"><span class="ti"><svg class="ic"><use href="#i-bolt"/></svg></span><div><b>Low</b><span>Small. Easy fix. You decide.</span></div></div>
+        <div class="tile a"><span class="ti"><svg class="ic"><use href="#i-book"/></svg></span><div><b>Medium</b><span>Marks or others rely. Check a source.</span></div></div>
+        <div class="tile r"><span class="ti"><svg class="ic"><use href="#i-expert"/></svg></span><div><b>High</b><span>Safety, money, legal. Ask an expert.</span></div></div>
+        <div class="stop"><svg class="ic"><use href="#i-alert"/></svg><span><strong>STOP and ask</strong> if stakes are high, there is no source, or sources disagree.</span></div>
       </div>
       <div class="side">
-        <h3>SIDE 2 · CHECK AND RECORD</h3>
-        <ul>
-          <li><b class="g">1 Quick</b>Low. Reread. Search the main claim once.</li>
-          <li><b class="a">2 Source</b>Medium. Check each name, number and date in a trusted source.</li>
-          <li><b class="r">3 Expert</b>High. Official document, then a qualified person. Never act on AI alone.</li>
-        </ul>
-        <p style="font-weight:700;margin:0 0 .3rem">Record these six:</p>
-        <p style="margin:0 0 .6rem">1 Claim · 2 Stakes rating · 3 Source · 4 Comparison · 5 Correction · 6 Final decision</p>
-        <p class="muted" style="margin:0;font-size:.9rem">The AI reply is never a source.</p>
+        <h3><svg class="ic"><use href="#i-shield"/></svg> SIDE 2 · CHECK AND RECORD</h3>
+        <p class="q1">Pick your check</p>
+        <div class="tile g"><span class="ti"><svg class="ic"><use href="#i-bolt"/></svg></span><div><b>1 Quick</b><span>Reread. Search once.</span></div></div>
+        <div class="tile a"><span class="ti"><svg class="ic"><use href="#i-book"/></svg></span><div><b>2 Source</b><span>Check names, numbers, dates.</span></div></div>
+        <div class="tile r"><span class="ti"><svg class="ic"><use href="#i-expert"/></svg></span><div><b>3 Expert</b><span>Official document, then a person.</span></div></div>
+        <p class="q1">Record six things</p>
+        <div class="rchips"><span>1 Claim</span><span>2 Stakes</span><span>3 Source</span><span>4 Compare</span><span>5 Fix</span><span>6 Decide</span></div>
+        <p class="never"><svg class="ic"><use href="#i-info"/></svg> The AI reply is never a source.</p>
       </div>
     </div>
-    <p class="muted" style="font-size:.85rem">AAI-E-MC3-S01-CARD01 · PC 1.1 to 1.5, PC 2.1 to 2.5 · All examples on this page are fictional.</p>
+    <p class="muted noprint" style="font-size:.8rem">AAI-E-MC3-S01-CARD01 · PC 1.1 to 1.5, PC 2.1 to 2.5 · All examples are fictional.</p>
     <div class="noprint" style="margin-top:1rem"><button type="button" class="btn primary" id="printBtn"><svg class="ic"><use href="#i-print"/></svg> Print the card</button></div>
   </section>
 

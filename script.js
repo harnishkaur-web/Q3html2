@@ -198,23 +198,31 @@
     row.appendChild(n);row.appendChild(p);row.appendChild(b);pbox.appendChild(row);
   });
 
-  /* try it: stakes radio cards */
-  var cards=document.getElementById('stakesCards'),alertEl=document.getElementById('alertHigh'),
-      planBox=document.getElementById('planBox'),planLv=document.getElementById('planLv'),planTxt=document.getElementById('planTxt');
+  /* try it: task + stakes cards */
+  var f1=document.getElementById('f1'), cards=document.getElementById('stakesCards'),
+      alertEl=document.getElementById('alertHigh'), planBox=document.getElementById('planBox'),
+      planLv=document.getElementById('planLv'), planTxt=document.getElementById('planTxt'), planUse=document.getElementById('planUse');
   var plans={
-    Low:['Level 1: Quick check','Reread the answer. Search the main claim once. Write one line in your notes.'],
-    Medium:['Level 2: Source check','Check each name, number and date in a trusted source. Record the claim, source and result.'],
-    High:['Level 3: Expert check','Find the claim in the official document. Then ask a qualified or authorised person before acting. Record the full details with their name and the date.']
+    Low:['Level 1 · Quick check','Reread it. Search the main claim once.','#i-bolt','low'],
+    Medium:['Level 2 · Source check','Check every name, number and date in a trusted source.','#i-book','med'],
+    High:['Level 3 · Expert check','Find it in the official document. Then ask a qualified person. Do not act on AI alone.','#i-expert','high']
   };
+  var picked=null;
+  function tryDone(){ if(picked&&f1.value.trim().length>0) pass(idxOf(cards)); }
+  f1.addEventListener('input',tryDone);
+  [].forEach.call(document.querySelectorAll('#ex .chip2'),function(c){
+    c.addEventListener('click',function(){ f1.value=c.textContent; tryDone(); });
+  });
   [].forEach.call(cards.querySelectorAll('input'),function(r){
     r.addEventListener('change',function(){
-      var v=r.value;
+      var v=r.value; picked=v;
       [].forEach.call(cards.querySelectorAll('.rc'),function(c){c.classList.remove('sel')});
       r.closest('.rc').classList.add('sel');
       alertEl.classList.toggle('on',v==='High');
-      planBox.style.display='block';planLv.textContent=plans[v][0];planTxt.textContent=plans[v][1];
+      planBox.style.display='flex'; planBox.className='plan '+plans[v][3];
+      planLv.textContent=plans[v][0]; planTxt.textContent=plans[v][1]; planUse.setAttribute('href',plans[v][2]);
       if(v==='High') sfx.alarm(); else sfx.reveal();
-      pass(idxOf(cards));
+      tryDone();
     });
   });
 
