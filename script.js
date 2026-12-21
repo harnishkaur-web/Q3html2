@@ -44,7 +44,7 @@
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button,.rc');
-    if(!b||b.id==='next'||b.id==='back'||b.id==='snd'||b.classList.contains('flip')) return;
+    if(!b||b.id==='next'||b.id==='back'||b.id==='snd'||b.id==='startBtn'||b.classList.contains('flip')) return;
     sfx.tap();
   },true);
 
@@ -70,11 +70,13 @@
     slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
     back.disabled=i===0;
     next.textContent=i===total-1?'Start over':'Next';
+    document.body.classList.toggle('intro-on',i===0);
     updNext();
     fill.style.width=((i+1)/total*100)+'%';
     window.scrollTo(0,0);
     if(push!==false){try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
   }
+  document.getElementById('startBtn').addEventListener('click',function(){sfx.next();show(1)});
   back.addEventListener('click',function(){sfx.back();show(i-1)});
   next.addEventListener('click',function(){
     sfx.next();
